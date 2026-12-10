@@ -31,6 +31,8 @@ export type MessageFieldKey<E extends EntityKey> = E extends keyof MessageFields
 
 export const REQUIRED_MESSAGES: { [E in EntityKey]?: Partial<Record<MessageFieldKey<E>, string>> } = {
   // <custom:messages>
+  tiere: { name: "Bitte den Namen des Tieres eingeben.", tierart: "Bitte die Tierart wählen.", vermittlungsstatus: "Bitte den Vermittlungsstatus wählen." },
+  adoptionsanfragen: { tier: "Bitte ein Tier auswählen.", vorname: "Bitte den Vornamen eingeben.", nachname: "Bitte den Nachnamen eingeben.", telefon: "Bitte eine Telefonnummer eingeben.", email: "Bitte eine E-Mail-Adresse eingeben.", wohnart: "Bitte Wohnung oder Haus wählen.", datenschutz: "Bitte der Datenverarbeitung zustimmen." },
   // </custom:messages>
 };
 
