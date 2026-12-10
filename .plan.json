@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Das Tierheim pflegt seine Tiere intern mit Name, Tierart, Rasse, Geschlecht, Alter, Foto, Charakter, Verträglichkeit und Vermittlungsstatus. Interne Felder wie Tierarztbefunde und Herkunft bleiben ausschließlich beim Team. Auf der Webseite erscheinen vermittelbare und reservierte Tiere als Karten mit Foto, reservierte mit deutlichem Hinweis „reserviert“, filterbar nach Tierart. Interessenten stellen dort je Tier eine Adoptionsanfrage mit allen genannten Angaben, Vermieter-Bestätigung bei Miete und Pflicht-Datenschutzeinwilligung. Der QR-Code am Zwinger führt direkt auf die Anfrage für genau dieses Tier. Intern sieht das Team die Anfragen pro Tier und pflegt den Status der Anfrage.",
+    "outside_users": [
+      {
+        "who": "Interessenten für eine Adoption",
+        "does": "sehen vermittelbare und reservierte Tiere, filtern nach Tierart und stellen eine Adoptionsanfrage"
+      }
+    ],
+    "roles": [
+      "Tierheim-Team",
+      "Tierpfleger",
+      "Vermittlungsbetreuung"
+    ],
+    "main_tasks": [
+      "Tiere pflegen und Vermittlungsstatus setzen",
+      "Adoptionsanfragen pro Tier sichten",
+      "Status der Anfrage pflegen",
+      "QR-Code-Link je Tier für den Zwinger nutzen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Tierheim-Team",
+        "role": "administrator",
+        "apps": [
+          "tiere",
+          "adoptionsanfragen"
+        ]
+      },
+      {
+        "persona": "Tierpfleger",
+        "role": "standard",
+        "apps": [
+          "tiere",
+          "adoptionsanfragen"
+        ]
+      },
+      {
+        "persona": "Vermittlungsbetreuung",
+        "role": "datenverarbeitung",
+        "apps": [
+          "adoptionsanfragen",
+          "tiere"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "anfrage-annehmen",
+      "label": {
+        "de": "Anfrage annehmen und Tier reservieren",
+        "en": "Accept request and reserve animal"
+      },
+      "description": "Eine offene Adoptionsanfrage wird angenommen und das zugehörige Tier gleichzeitig auf „Reserviert“ gesetzt, damit es auf der Webseite als reserviert erscheint.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "adoptionsanfragen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "anfragestatus": "fixed:angenommen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "tiere",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "vermittlungsstatus": "fixed:reserviert"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `anfrage-annehmen` — Anfrage annehmen und Tier reservieren\nEine offene Adoptionsanfrage wird angenommen und das zugehörige Tier gleichzeitig auf „Reserviert“ gesetzt, damit es auf der Webseite als reserviert erscheint.\n\n## Your hook — import it, never rebuild what it owns\n`import { useAnfrageAnnehmenFlow } from '@/lib/journey/flows/AnfrageAnnehmen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `adoptionsanfragen`: `{...flow.picks.adoptionsanfragen.select} {...flow.pick('adoptionsanfragen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. This flow CHANGES a record of `tiere`: `{...flow.picks.tiere.select} {...flow.pick('tiere')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Adoptionsanfrage auswählen\n2. Angaben der Anfrage und das zugehörige Tier prüfen\n3. Annehmen bestätigen: Anfrage wird „Angenommen“, das Tier „Reserviert“\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `adoptionsanfragen`:\n    - `anfragestatus`: fixed value `angenommen` — set it in the plan step's values, never ask\n- updates `tiere`:\n    - `vermittlungsstatus`: fixed value `reserviert` — set it in the plan step's values, never ask\n\n## Reads\n- `adoptionsanfragen` columns tier, vorname, nachname, telefon, email, wohnart, anfragestatus\n- `tiere` columns name, tierart, vermittlungsstatus\n\n## Success page\n- shows: `adoptionsanfragen.anfragestatus`, `tiere.vermittlungsstatus`\n\n## Never write these — another flow or a tool owns them\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "tiere-vermittlung",
+      "purpose": "Zeigt alle vermittelbaren und reservierten Tiere als Karten mit Foto. Reservierte Tiere tragen den deutlichen Hinweis „reserviert“. Besucher filtern nach Tierart. Tierarztbefunde und Herkunft werden nicht angezeigt.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "tiere",
+          "columns": [
+            "name",
+            "hauptfoto",
+            "tierart",
+            "rasse",
+            "geschlecht",
+            "alter_geschaetzt",
+            "charakter",
+            "vertraeglich_kinder",
+            "vertraeglich_katzen",
+            "vertraeglich_hunde",
+            "vermittlungsstatus"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "vermittlungsstatus",
+                "op": "in",
+                "value": [
+                  "vermittelbar",
+                  "reserviert"
+                ]
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": null,
+      "brief": "# Public page `tiere-vermittlung` — you draw its view\nZeigt alle vermittelbaren und reservierten Tiere als Karten mit Foto. Reservierte Tiere tragen den deutlichen Hinweis „reserviert“. Besucher filtern nach Tierart. Tierarztbefunde und Herkunft werden nicht angezeigt.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Unser Tierschutzverein betreibt ein Tierheim mit etwa 60 Tieren. Wir pflegen die Tiere intern mit Name, Tierart, Rasse, Geschlecht, geschätztem Alter, Fotos, Beschreibung des Charakters, ob es mit Kindern, Katzen oder Hunden verträglich ist, und einem Vermittlungsstatus (in Pflege, vermittelbar, reserviert, vermittelt). Außerdem gibt es interne Felder wie Tierarztbefunde und Herkunft (Fundtier, Abgabe, Beschlagnahmung), die niemand außer uns sehen darf.\n> Auf unserer Webseite sollen alle vermittelbaren und reservierten Tiere als Karten mit Foto erscheinen, reservierte mit einem deutlichen Hinweis „reserviert“. Man soll nach Tierart filtern können.\n> Bei jedem vermittelbaren Tier kann man eine Adoptionsanfrage stellen: Name, Telefon, E-Mail, Wohnsituation (Wohnung oder Haus, Garten ja/nein), andere Tiere im Haushalt, Kinder im Haushalt mit Alter, Erfahrung mit der Tierart und eine freie Nachricht. Wer in einer Mietwohnung wohnt, soll bestätigen, dass der Vermieter die Tierhaltung erlaubt. Datenschutzeinwilligung ist Pflicht.\n> Für unsere Besuchstage drucken wir an jeden Zwinger einen Zettel mit QR-Code. Wer ihn scannt, soll direkt auf der Anfrage für genau dieses Tier landen, mit Foto und\n\n## Your hook — everything the page DOES is in it\n`import { useTiereVermittlungPage } from '@/lib/journey/pages/TiereVermittlung';` then `const page = useTiereVermittlungPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/TiereVermittlungView.tsx` with `export default function TiereVermittlungView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`TiereVermittlungPage` and the view models it returns).\n- The reference: `src/components/public/DesignedList.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · ready — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.list` — the records, search and filters, paging; `page.counters` — the counts the plan names.\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- above the heading: „Tierheim-Vermittlung“\n- the lead under the heading: „Diese Tiere suchen ein liebevolles Zuhause. Wähle ein Tier und stelle direkt deine Anfrage.“\n- what an empty list says: „Gerade suchen keine Tiere ein Zuhause. Schau bald wieder vorbei.“\n- the planned display form of the list: `cards` — keep it\n\n## Real examples\n- `.smoke/records.json` holds up to five real records of `tiere` (`{entity: [{id, fields}]}`) when the app has some — read it ONCE to see how long names are, which fields are empty, what a date looks like. Draw for data like that; never copy a record into the page.\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/TiereVermittlungView.tsx` must print `check-staging: OK`.\n"
+    },
+    {
+      "slug": "adoptionsanfrage",
+      "purpose": "Interessenten stellen die Adoptionsanfrage für genau das Tier, dessen Link oder QR-Code sie geöffnet haben. Foto und Name des Tieres stehen oben. Wer zur Miete wohnt, bestätigt die Erlaubnis des Vermieters. Die Datenschutzeinwilligung ist Pflicht.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "tiere",
+          "columns": [
+            "name",
+            "hauptfoto",
+            "tierart",
+            "rasse",
+            "alter_geschaetzt"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "vermittlungsstatus",
+                "op": "eq",
+                "value": "vermittelbar"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "adoptionsanfragen",
+          "fields": {
+            "tier": "picked",
+            "vorname": "user",
+            "nachname": "user",
+            "telefon": "user",
+            "email": "user",
+            "wohnart": "user",
+            "garten": "user",
+            "zur_miete": "user",
+            "vermieter_erlaubnis": "user",
+            "andere_tiere": "user",
+            "kinder_im_haushalt": "user",
+            "erfahrung": "user",
+            "nachricht": "user",
+            "datenschutz": "user"
+          },
+          "fixed": {
+            "anfragestatus": "neu"
+          },
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "vermieter_erlaubnis",
+              "when": "zur_miete",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "required": true,
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": {
+        "name": "tier",
+        "entity": "tiere",
+        "label_field": "name"
+      },
+      "door_per_record": {
+        "entity": "tiere",
+        "param": "tor",
+        "link_param": "tier",
+        "refs": {
+          "adoptionsanfragen": "tier"
+        }
+      },
+      "vote": null,
+      "entry": {
+        "entity": "adoptionsanfragen",
+        "fields": [
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "wohnart",
+            "required": true
+          },
+          {
+            "key": "garten",
+            "required": false
+          },
+          {
+            "key": "zur_miete",
+            "required": false
+          },
+          {
+            "key": "vermieter_erlaubnis",
+            "required": true,
+            "when": {
+              "field": "zur_miete",
+              "values": [
+                "true"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "andere_tiere",
+            "required": false
+          },
+          {
+            "key": "kinder_im_haushalt",
+            "required": false
+          },
+          {
+            "key": "erfahrung",
+            "required": false
+          },
+          {
+            "key": "nachricht",
+            "required": false
+          },
+          {
+            "key": "datenschutz",
+            "required": true
+          }
+        ],
+        "linkRef": {
+          "field": "tier",
+          "preset": true
+        },
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `adoptionsanfrage` — you draw its view\nInteressenten stellen die Adoptionsanfrage für genau das Tier, dessen Link oder QR-Code sie geöffnet haben. Foto und Name des Tieres stehen oben. Wer zur Miete wohnt, bestätigt die Erlaubnis des Vermieters. Die Datenschutzeinwilligung ist Pflicht.\n\n## The owner's words (read for what the page should feel and say — the plan above decides what it DOES)\n> Bei jedem vermittelbaren Tier kann man eine Adoptionsanfrage stellen: Name, Telefon, E-Mail, Wohnsituation (Wohnung oder Haus, Garten ja/nein), andere Tiere im Haushalt, Kinder im Haushalt mit Alter, Erfahrung mit der Tierart und eine freie Nachricht. Wer in einer Mietwohnung wohnt, soll bestätigen, dass der Vermieter die Tierhaltung erlaubt. Datenschutzeinwilligung ist Pflicht.\n\n## Your hook — everything the page DOES is in it\n`import { useAdoptionsanfragePage } from '@/lib/journey/pages/Adoptionsanfrage';` then `const page = useAdoptionsanfragePage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/AdoptionsanfrageView.tsx` with `export default function AdoptionsanfrageView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`AdoptionsanfragePage` and the view models it returns).\n- The reference: `src/components/public/DesignedEntry.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty (nothing to choose) · open · sent — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.entry` — the shown record, the visitor's input (`page.entry.form`, its wizard and picks), the send, what was sent, the entries so far.\n\n## What the visitor fills — `adoptionsanfragen`, through `page.entry`\n- `vorname` „Vorname“ (required): `<Bound form={page.entry.form} name=… />`\n- `nachname` „Nachname“ (required): `<Bound form={page.entry.form} name=… />`\n- `telefon` „Telefon“ (required): `<Bound form={page.entry.form} name=… />`\n- `email` „E-Mail“ (required): `<Bound form={page.entry.form} name=… />`\n- `wohnart` „Wohnst du in einer Wohnung oder in einem Haus?“ (required): `<Bound form={page.entry.form} name=… />`\n- `garten` „Garten vorhanden“: `<Bound form={page.entry.form} name=… />`\n- `zur_miete` „Ich wohne zur Miete“: `<Bound form={page.entry.form} name=… />`\n- `vermieter_erlaubnis` „Ich bestätige, dass mein Vermieter die Tierhaltung erlaubt (Pflicht bei Mietwohnung)“ (required): `<Bound form={page.entry.form} name=… />`\n- `andere_tiere` „Andere Tiere im Haushalt“: `<Bound form={page.entry.form} name=… />`\n- `kinder_im_haushalt` „Kinder im Haushalt mit Alter“: `<Bound form={page.entry.form} name=… />`\n- `erfahrung` „Erfahrung mit der Tierart“: `<Bound form={page.entry.form} name=… />`\n- `nachricht` „Nachricht“: `<Bound form={page.entry.form} name=… />`\n- `datenschutz` „Ich willige in die Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage ein“ (required): `<Bound form={page.entry.form} name=… />`\n- A field with a custom part (`page.entry.fieldBlock(key)`) and every `page.entry.displayBlocks` entry are drawn through `<CustomSlot>` exactly as the reference does — never redrawn by hand.\n\n## Built like a flow page — steps, „Prüfen“, the sent screen\n- `page.entry.wizard` is set: `steps` (the fields of each input step), `step`, `go(n)`, `check()`, `pickStep`, `kinds`, `draftKey`, `review`. Draw it like a flow page — the reference's wizard branch is the pattern to copy:\n  - `<IntentWizardShell currentStep={wizard.step} onStepChange={wizard.go} forms={[page.entry.form]} draftKey={wizard.draftKey}>` with ONE `<WizardStep label=…>` per `wizard.steps` entry, in that order — never a step of your own, never one under a condition;\n  - each input step: its fields, then `<StepNav onNext={wizard.check} />` (the record to pick on `wizard.pickStep`);\n  - `wizard.kinds[i]` says WHOSE fields step i asks: 'main' → `page.entry.form`; 'parent' → `page.entry.parent.form` (title `page.entry.parent.label`); 'children' / 'also' → `page.entry.children` / `page.entry.also`, drawn exactly as the reference draws them. A step drawn with another record's form is empty and its „Weiter“ refuses — the visitor is stuck;\n  - then the `<WizardStep label=\"Prüfen\">` with `<SummaryStep forms={[page.entry.form]} submit={page.entry.submit} variants={[{ id: 'send', label: …, confirm: () => page.entry.send() }]} />` — the send is only there;\n  - `page.state === 'sent'`: the success screen (`data-journey-success`, what was sent from `page.entry.sent`, `page.entry.another()` as a small second button `data-journey-again`) — the form is gone.\n- Never one flat form with every field: check-public and render-smoke refuse it.\n- The plan's steps (the hook holds them in this order):\n  1. „Kontakt“: `vorname`, `nachname`, `telefon`, `email`\n  2. „Wohnsituation“: `wohnart`, `garten`, `zur_miete`, `vermieter_erlaubnis`\n  3. „Haushalt und Erfahrung“: `andere_tiere`, `kinder_im_haushalt`, `erfahrung`, `nachricht`\n  4. „Datenschutz“: `datenschutz`\n- Next to the send button: `page.entry.blocked` (why the send stopped where no field says it) and `page.entry.submit.error` — each in a `role=\"alert\"` paragraph. A send that stops says why.\n\n## One record per link\n- The page opens as `#/public/adoptionsanfrage?tier=<id>` and shows ONE `tiere` record and what belongs to it — no search, no filter, no count over that one record; the record IS the page's subject. Where the purpose above speaks of all records, a search or filters, the link wins: the page shows what this one record holds (G5 on 0.0.670: a programme per event drew a search over one event).\n\n- Step titles: `page.stepTitles[n - 1]` for input step n — as the `<WizardStep label>` (the shell draws it as the step's heading: no heading of your own, V2 on 0.0.680 showed every title twice) and on the „Weiter“ that leads to it; never „Schritt n“ where a title is given (V2 on 0.0.678).\n\n## The planned words — use them as they stand\n- These are the texts the plan decided for this page; where one is given, it is the text (translate nothing, add no second sentence that says the same):\n- the lead under the heading: „Erzähl uns kurz, wer du bist und wie du wohnst – wir melden uns bei dir.“\n- the sentence above the form: „Deine Adoptionsanfrage“\n- the send button: „Anfrage abschicken“\n- the thanks after the send: „Danke für deine Anfrage! Wir melden uns bald bei dir.“\n- the button for another entry: „Noch eine Anfrage stellen“\n- label of `vorname`: „Vorname“\n- label of `nachname`: „Nachname“\n- label of `telefon`: „Telefon“\n- label of `email`: „E-Mail“\n- label of `wohnart`: „Wohnst du in einer Wohnung oder in einem Haus?“\n- label of `garten`: „Garten vorhanden“\n- label of `zur_miete`: „Ich wohne zur Miete“\n- label of `vermieter_erlaubnis`: „Mein Vermieter erlaubt die Tierhaltung“\n- label of `andere_tiere`: „Andere Tiere im Haushalt“\n- label of `kinder_im_haushalt`: „Kinder im Haushalt mit Alter“\n- label of `erfahrung`: „Erfahrung mit dieser Tierart“\n- label of `nachricht`: „Deine Nachricht an uns“\n- label of `datenschutz`: „Ich willige in die Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage ein“\n- placeholder of `vorname`: „Dein Vorname“\n- placeholder of `nachname`: „Dein Nachname“\n- placeholder of `telefon`: „Unter welcher Nummer erreichen wir dich?“\n- placeholder of `email`: „name@beispiel.de“\n- placeholder of `andere_tiere`: „Welche Tiere leben schon bei dir?“\n- placeholder of `kinder_im_haushalt`: „z. B. 4 und 9 Jahre“\n- placeholder of `erfahrung`: „Hattest du schon einmal ein solches Tier?“\n- placeholder of `nachricht`: „Was möchtest du uns noch sagen?“\n\n## Real examples\n- `.smoke/records.json` holds up to five real records of `tiere` (`{entity: [{id, fields}]}`) when the app has some — read it ONCE to see how long names are, which fields are empty, what a date looks like. Draw for data like that; never copy a record into the page.\n\n## Rules\n- Say nothing the page does not hold: no promise (a reply, a confirmation mail, a callback, a deadline), no claim about availability, prices or rules unless it comes from the hook's data or a control the visitor sees. Wrong: „Wir melden uns innerhalb von 24 Stunden.“ Right: the planned thanks, or what `page.entry.sent` shows.\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/AdoptionsanfrageView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "anfrage-ohne-einwilligung-loeschen",
+      "purpose": "Läuft beim Anlegen einer Adoptionsanfrage. Ist die Datenschutzeinwilligung nicht gesetzt, wird die Anfrage gelöscht, damit keine Daten ohne Einwilligung gespeichert bleiben."
+    },
+    {
+      "id": "vermieter-erlaubnis-pruefen",
+      "purpose": "Läuft beim Anlegen einer Adoptionsanfrage. Wohnt die Person zur Miete und hat die Erlaubnis des Vermieters nicht bestätigt, wird der Status auf „In Bearbeitung“ gesetzt, damit das Team nachfragt."
+    },
+    {
+      "id": "adoptionsanfragen-einwilligung-pruefen",
+      "purpose": "Leert die E-Mail in adoptionsanfragen, wenn „Ich willige in die Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage ein“ nicht gesetzt ist (Datenschutz)"
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Anfragen pro Tier sehen",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Status der Anfrage pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Tierdaten intern pflegen",
+      "feature": "record_form"
+    }
+  ],
+  "ownership": {
+    "adoptionsanfragen": {
+      "anfragestatus": "tool:vermieter-erlaubnis-pruefen"
+    },
+    "tiere": {
+      "vermittlungsstatus": "intent:anfrage-annehmen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Neue Adoptionsanfragen (Status Neu)",
+      "Anfragen pro Tier",
+      "Tiere nach Vermittlungsstatus",
+      "Reservierte Tiere mit offenen Anfragen"
+    ],
+    "hints": [
+      "Anfragen nach Tier gruppiert anzeigen",
+      "Neue Anfragen zuerst",
+      "Interne Felder Tierarztbefunde und Herkunft nur intern"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

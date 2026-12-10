@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "tiere-vermittlung",
+      "component": "designed/TiereVermittlung",
+      "title": "Unsere Tiere suchen ein Zuhause",
+      "endpoints": [
+        {
+          "entity": "tiere",
+          "op": "list",
+          "fields": [
+            "name",
+            "hauptfoto",
+            "tierart",
+            "rasse",
+            "geschlecht",
+            "alter_geschaetzt",
+            "charakter",
+            "vertraeglich_kinder",
+            "vertraeglich_katzen",
+            "vertraeglich_hunde",
+            "vermittlungsstatus"
+          ],
+          "scope": "r.v_vermittlungsstatus in ['vermittelbar', 'reserviert']",
+          "scope_description": "Vermittlungsstatus ist eines von „Vermittelbar“, „Reserviert“"
+        }
+      ]
+    },
+    {
+      "slug": "adoptionsanfrage",
+      "component": "designed/Adoptionsanfrage",
+      "title": "Adoptionsanfrage stellen",
+      "endpoints": [
+        {
+          "entity": "tiere",
+          "op": "list",
+          "fields": [
+            "name",
+            "hauptfoto",
+            "tierart",
+            "rasse",
+            "alter_geschaetzt"
+          ],
+          "scope": "r.v_vermittlungsstatus == 'vermittelbar'",
+          "scope_description": "Vermittlungsstatus ist „Vermittelbar“"
+        },
+        {
+          "entity": "adoptionsanfragen",
+          "op": "create",
+          "fields": [
+            "tier",
+            "vorname",
+            "nachname",
+            "telefon",
+            "email",
+            "wohnart",
+            "garten",
+            "zur_miete",
+            "vermieter_erlaubnis",
+            "andere_tiere",
+            "kinder_im_haushalt",
+            "erfahrung",
+            "nachricht",
+            "datenschutz"
+          ],
+          "preset_fields": {
+            "anfragestatus": "neu"
+          },
+          "typed": [
+            "vorname",
+            "telefon",
+            "email",
+            "wohnart",
+            "garten",
+            "zur_miete",
+            "vermieter_erlaubnis",
+            "andere_tiere",
+            "kinder_im_haushalt",
+            "erfahrung",
+            "nachricht",
+            "datenschutz"
+          ]
+        }
+      ],
+      "link_param": {
+        "name": "tier",
+        "entity": "tiere",
+        "label_field": "name"
+      },
+      "door_per_record": true
+    }
+  ]
+}

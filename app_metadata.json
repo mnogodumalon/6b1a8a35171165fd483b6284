@@ -1,0 +1,785 @@
+{
+  "appgroup_id": "6b1a8a35171165fd483b6284",
+  "appgroup_name": "Dashboard (2 Apps)",
+  "apps": {
+    "tiere": {
+      "app_id": "6b1a8a00c51d4e5833a2161f",
+      "name": "Tiere",
+      "main": false,
+      "controls": {
+        "name": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/name",
+          "identifier": "name",
+          "label": "Name",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "tierart": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/tierart",
+          "identifier": "tierart",
+          "label": "Tierart",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "hund": "Hund",
+            "katze": "Katze",
+            "kleintier": "Kleintier",
+            "vogel": "Vogel",
+            "sonstiges": "Sonstiges"
+          },
+          "lookup_items": {
+            "hund": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Hund",
+              "translations": null
+            },
+            "katze": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Katze",
+              "translations": null
+            },
+            "kleintier": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Kleintier",
+              "translations": null
+            },
+            "vogel": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Vogel",
+              "translations": null
+            },
+            "sonstiges": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Sonstiges",
+              "translations": null
+            }
+          }
+        },
+        "rasse": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/rasse",
+          "identifier": "rasse",
+          "label": "Rasse",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "geschlecht": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/geschlecht",
+          "identifier": "geschlecht",
+          "label": "Geschlecht",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "weiblich": "Weiblich",
+            "maennlich": "Männlich",
+            "unbekannt": "Unbekannt"
+          },
+          "lookup_items": {
+            "weiblich": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Weiblich",
+              "translations": null
+            },
+            "maennlich": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Männlich",
+              "translations": null
+            },
+            "unbekannt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Unbekannt",
+              "translations": null
+            }
+          }
+        },
+        "alter_geschaetzt": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/alter_geschaetzt",
+          "identifier": "alter_geschaetzt",
+          "label": "Geschätztes Alter",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "hauptfoto": {
+          "kind": "filecontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/hauptfoto",
+          "identifier": "hauptfoto",
+          "label": "Hauptfoto",
+          "type": "file",
+          "subtype": null,
+          "fulltype": "file",
+          "description": "An uploaded file (or `null`/`None`).\n\nThe field value will be the URL to download the file in the form `https://my.living-apps.de/files/6b1a8a00c51d4e5833a2161f/data/<record-id>/<control-identifier>/<internal-id>` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "charakter": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/charakter",
+          "identifier": "charakter",
+          "label": "Beschreibung des Charakters",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "vertraeglich_kinder": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/vertraeglich_kinder",
+          "identifier": "vertraeglich_kinder",
+          "label": "Verträglich mit Kindern",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "ja": "Ja",
+            "nein": "Nein",
+            "unbekannt": "Unbekannt"
+          },
+          "lookup_items": {
+            "ja": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ja",
+              "translations": null
+            },
+            "nein": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nein",
+              "translations": null
+            },
+            "unbekannt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Unbekannt",
+              "translations": null
+            }
+          }
+        },
+        "vertraeglich_katzen": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/vertraeglich_katzen",
+          "identifier": "vertraeglich_katzen",
+          "label": "Verträglich mit Katzen",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "ja": "Ja",
+            "nein": "Nein",
+            "unbekannt": "Unbekannt"
+          },
+          "lookup_items": {
+            "ja": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ja",
+              "translations": null
+            },
+            "nein": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nein",
+              "translations": null
+            },
+            "unbekannt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Unbekannt",
+              "translations": null
+            }
+          }
+        },
+        "vertraeglich_hunde": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/vertraeglich_hunde",
+          "identifier": "vertraeglich_hunde",
+          "label": "Verträglich mit Hunden",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "ja": "Ja",
+            "nein": "Nein",
+            "unbekannt": "Unbekannt"
+          },
+          "lookup_items": {
+            "ja": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ja",
+              "translations": null
+            },
+            "nein": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nein",
+              "translations": null
+            },
+            "unbekannt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Unbekannt",
+              "translations": null
+            }
+          }
+        },
+        "vermittlungsstatus": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/vermittlungsstatus",
+          "identifier": "vermittlungsstatus",
+          "label": "Vermittlungsstatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "in_pflege": "In Pflege",
+            "vermittelbar": "Vermittelbar",
+            "reserviert": "Reserviert",
+            "vermittelt": "Vermittelt"
+          },
+          "lookup_items": {
+            "in_pflege": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "In Pflege",
+              "translations": null
+            },
+            "vermittelbar": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Vermittelbar",
+              "translations": null
+            },
+            "reserviert": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Reserviert",
+              "translations": null
+            },
+            "vermittelt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Vermittelt",
+              "translations": null
+            }
+          }
+        },
+        "tierarztbefunde": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/tierarztbefunde",
+          "identifier": "tierarztbefunde",
+          "label": "Tierarztbefunde",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "herkunft": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/controls/herkunft",
+          "identifier": "herkunft",
+          "label": "Herkunft",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "fundtier": "Fundtier",
+            "abgabe": "Abgabe",
+            "beschlagnahmung": "Beschlagnahmung"
+          },
+          "lookup_items": {
+            "fundtier": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Fundtier",
+              "translations": null
+            },
+            "abgabe": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Abgabe",
+              "translations": null
+            },
+            "beschlagnahmung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Beschlagnahmung",
+              "translations": null
+            }
+          }
+        }
+      }
+    },
+    "adoptionsanfragen": {
+      "app_id": "6b1a8a22236eb7a294b718f3",
+      "name": "Adoptionsanfragen",
+      "main": false,
+      "controls": {
+        "tier": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/tier",
+          "identifier": "tier",
+          "label": "Tier",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Tiere' with the id `6b1a8a00c51d4e5833a2161f` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b1a8a00c51d4e5833a2161f/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b1a8a00c51d4e5833a2161f",
+          "on_delete": null
+        },
+        "vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/vorname",
+          "identifier": "vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/nachname",
+          "identifier": "nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "telefon": {
+          "kind": "telcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/telefon",
+          "identifier": "telefon",
+          "label": "Telefon",
+          "type": "string",
+          "subtype": "tel",
+          "fulltype": "string/tel",
+          "description": "A valid telephone number (or `null`/`None`). Might include country prefix and should include area code.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "email": {
+          "kind": "emailcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/email",
+          "identifier": "email",
+          "label": "E-Mail",
+          "type": "string",
+          "subtype": "email",
+          "fulltype": "string/email",
+          "description": "A valid email address (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "wohnart": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/wohnart",
+          "identifier": "wohnart",
+          "label": "Wohnst du in einer Wohnung oder in einem Haus?",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "wohnung": "Wohnung",
+            "haus": "Haus"
+          },
+          "lookup_items": {
+            "wohnung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Wohnung",
+              "translations": null
+            },
+            "haus": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Haus",
+              "translations": null
+            }
+          }
+        },
+        "garten": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/garten",
+          "identifier": "garten",
+          "label": "Garten vorhanden",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "zur_miete": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/zur_miete",
+          "identifier": "zur_miete",
+          "label": "Ich wohne zur Miete",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "vermieter_erlaubnis": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/vermieter_erlaubnis",
+          "identifier": "vermieter_erlaubnis",
+          "label": "Ich bestätige, dass mein Vermieter die Tierhaltung erlaubt (Pflicht bei Mietwohnung)",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "andere_tiere": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/andere_tiere",
+          "identifier": "andere_tiere",
+          "label": "Andere Tiere im Haushalt",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "kinder_im_haushalt": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/kinder_im_haushalt",
+          "identifier": "kinder_im_haushalt",
+          "label": "Kinder im Haushalt mit Alter",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "erfahrung": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/erfahrung",
+          "identifier": "erfahrung",
+          "label": "Erfahrung mit der Tierart",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "nachricht": {
+          "kind": "textareacontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/nachricht",
+          "identifier": "nachricht",
+          "label": "Nachricht",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`/`None`).",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "datenschutz": {
+          "kind": "boolcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/datenschutz",
+          "identifier": "datenschutz",
+          "label": "Ich willige in die Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage ein",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`/`None`).",
+          "required": true,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "anfragestatus": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b1a8a22236eb7a294b718f3/controls/anfragestatus",
+          "identifier": "anfragestatus",
+          "label": "Status der Anfrage",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": false,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": null,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "neu": "Neu",
+            "in_bearbeitung": "In Bearbeitung",
+            "besuch_vereinbart": "Besuch vereinbart",
+            "angenommen": "Angenommen",
+            "abgelehnt": "Abgelehnt"
+          },
+          "lookup_items": {
+            "neu": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Neu",
+              "translations": null
+            },
+            "in_bearbeitung": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "In Bearbeitung",
+              "translations": null
+            },
+            "besuch_vereinbart": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Besuch vereinbart",
+              "translations": null
+            },
+            "angenommen": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Angenommen",
+              "translations": null
+            },
+            "abgelehnt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Abgelehnt",
+              "translations": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Tiere",
+      "Adoptionsanfragen"
+    ]
+  }
+}

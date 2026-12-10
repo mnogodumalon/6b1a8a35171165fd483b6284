@@ -1,0 +1,9 @@
+Unser Tierschutzverein betreibt ein Tierheim mit etwa 60 Tieren. Wir pflegen die Tiere intern mit Name, Tierart, Rasse, Geschlecht, geschätztem Alter, Fotos, Beschreibung des Charakters, ob es mit Kindern, Katzen oder Hunden verträglich ist, und einem Vermittlungsstatus (in Pflege, vermittelbar, reserviert, vermittelt). Außerdem gibt es interne Felder wie Tierarztbefunde und Herkunft (Fundtier, Abgabe, Beschlagnahmung), die niemand außer uns sehen darf.
+
+Auf unserer Webseite sollen alle vermittelbaren und reservierten Tiere als Karten mit Foto erscheinen, reservierte mit einem deutlichen Hinweis „reserviert“. Man soll nach Tierart filtern können.
+
+Bei jedem vermittelbaren Tier kann man eine Adoptionsanfrage stellen: Name, Telefon, E-Mail, Wohnsituation (Wohnung oder Haus, Garten ja/nein), andere Tiere im Haushalt, Kinder im Haushalt mit Alter, Erfahrung mit der Tierart und eine freie Nachricht. Wer in einer Mietwohnung wohnt, soll bestätigen, dass der Vermieter die Tierhaltung erlaubt. Datenschutzeinwilligung ist Pflicht.
+
+Für unsere Besuchstage drucken wir an jeden Zwinger einen Zettel mit QR-Code. Wer ihn scannt, soll direkt auf der Anfrage für genau dieses Tier landen, mit Foto und Name oben, ohne das Tier erst suchen zu müssen.
+
+Intern wollen wir die Anfragen pro Tier sehen und den Status der Anfrage pflegen.

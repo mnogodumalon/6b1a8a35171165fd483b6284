@@ -1,0 +1,18 @@
+{
+  "entities": {
+    "Tiere": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "vermittlungsstatus"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es sich um reine Stammdaten ohne numerische Felder oder Datumspaare handelt; Standardstatus ist In Pflege."
+    },
+    "Adoptionsanfragen": {
+      "placeholders_set": 8,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da das Formular nur Stammdaten und Texte ohne numerische Felder enthält."
+    }
+  }
+}

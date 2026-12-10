@@ -1,0 +1,31 @@
+{
+  "pages": {
+    "en": {
+      "+{0} weitere": "+{0} more",
+      "Anfrage annehmen": "Accept request",
+      "Anfrage annehmen & Tier reservieren": "Accept request & reserve animal",
+      "Anfrage öffnen": "Open request",
+      "Anfragen pro Tier": "Requests per animal",
+      "Annehmen": "Accept",
+      "Filter zurücksetzen": "Reset filter",
+      "Keine Tiere für diesen Filter.": "No animals for this filter.",
+      "Keine neuen Anfragen — {0} warten auf ein Zuhause.": "No new requests — {0} waiting for a home.",
+      "Keine neuen Anfragen. Bei {0} sind noch Anfragen offen.": "No new requests. {0} still have open requests.",
+      "Keine offenen Anfragen bei reservierten Tieren.": "No open requests for reserved animals.",
+      "Neues Tier": "New animal",
+      "Noch keine Adoptionsanfragen — sie erscheinen hier, sobald jemand über die Webseite oder den QR-Code am Zwinger anfragt.": "No adoption requests yet — they will appear here as soon as someone inquires via the website or the QR code at the kennel.",
+      "Offene Anfragen": "Open requests",
+      "Reserviert mit offenen Anfragen": "Reserved with open requests",
+      "Reservierte Tiere mit offenen Anfragen": "Reserved animals with open requests",
+      "Tiere nach Vermittlungsstatus": "Animals by adoption status",
+      "Unbekannt": "Unknown",
+      "Vermittelbar": "Available for adoption",
+      "für": "for",
+      "neu": "new",
+      "zuletzt": "latest",
+      "{0} neu": "{0} new",
+      "{0} {1} neue Anfragen — {2} hat zuletzt geschrieben.": "{0} {1} new requests — {2} wrote most recently."
+    }
+  },
+  "v": 1
+}
